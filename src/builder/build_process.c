@@ -89,7 +89,7 @@ void extract_sort_info(const char* file_path, PostSortInfo* info) {
 	fclose(file);
 }
 
-static char* parse_front_matter(FILE* file, TemplateContext* context) {
+char* parse_front_matter(FILE* file, TemplateContext* context) {
 	char line[MAX_PATH_LENGTH];
 	fseek(file, 0, SEEK_SET);
 	if (!fgets(line, sizeof(line), file) || strncmp(line, "---", 3) != 0) {
