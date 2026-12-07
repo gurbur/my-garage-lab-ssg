@@ -1,0 +1,12 @@
+[home]
+		<link rel="canonical" href="https://example.com/">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://example.com/">
+		<meta property="og:title" content="테스트 블로그">
+		<meta property="og:description" content="테스트 블로그의 기본 설명">
+[post]
+		<link rel="canonical" href="https://example.com/04_code_blocks">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://example.com/04_code_blocks">
+		<meta property="og:title" content="04_code_blocks">
+		<meta property="og:description" content="먼저 언어 타입이 지정된 C 코드 블록입니다. c // main function int main() { printf(&quot;Hello, world! 이것은 볼드가 아니다&quot;); return 0;">

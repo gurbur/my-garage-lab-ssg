@@ -10,6 +10,7 @@ TOKENIZER_TEST="$BUILD_DIR/test_tokenizer"
 PARSER_TEST="$BUILD_DIR/test_parser"
 HTML_GENERATOR_TEST="$BUILD_DIR/test_html_generator"
 TEMPLATE_ENGINE_TEST="$BUILD_DIR/test_template_engine"
+PAGE_META_TEST="$BUILD_DIR/test_page_meta"
 
 total_tests=0
 passed_tests=0
@@ -52,6 +53,7 @@ run_test_suite "Tokenizer"       "$TOKENIZER_TEST"       "tokens.expected"     "
 run_test_suite "Parser"          "$PARSER_TEST"          "ast.expected"        "ast.actual"
 run_test_suite "HTML Generator"  "$HTML_GENERATOR_TEST"  "html.expected"       "html.actual"
 run_test_suite "Template Engine" "$TEMPLATE_ENGINE_TEST" "final.html" "final.actual"
+run_test_suite "Page Meta"       "$PAGE_META_TEST"       "meta.expected"       "meta.actual"
 
 
 echo "========================================="

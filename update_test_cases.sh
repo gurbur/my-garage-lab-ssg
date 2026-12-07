@@ -12,6 +12,7 @@ TEST_EXECUTABLES=(
     "test_parser"
     "test_html_generator"
     "test_template_engine"
+    "test_page_meta"
 )
 
 EXPECTED_EXTENSIONS=(
@@ -19,6 +20,7 @@ EXPECTED_EXTENSIONS=(
     "ast.expected"
     "html.expected"
     "final.html"
+    "meta.expected"
 )
 
 echo -e "${YELLOW}===========================================${NC}"

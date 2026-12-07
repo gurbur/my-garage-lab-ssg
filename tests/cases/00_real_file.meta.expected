@@ -1,0 +1,12 @@
+[home]
+		<link rel="canonical" href="https://example.com/">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://example.com/">
+		<meta property="og:title" content="테스트 블로그">
+		<meta property="og:description" content="테스트 블로그의 기본 설명">
+[post]
+		<link rel="canonical" href="https://example.com/00_real_file">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://example.com/00_real_file">
+		<meta property="og:title" content="00_real_file">
+		<meta property="og:description" content="야호. 접니다 불과 며칠 만에 다시 이전 작업을 따라잡았따. 드디어 다시 파서! Parser는 tokenizer에서 토큰의 리스트 형태로 만든 파일을, AstNode라는 자료구조의 형태로 만들어주고, 이들을 문법적인 의미에 맞게 연결하여, 문서 전체를 하나의 AST(Absract Syntax Tree)로 만드는 역할을 합니다.">
