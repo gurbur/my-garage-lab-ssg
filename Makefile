@@ -13,6 +13,7 @@ VPATH = $(SRC_DIRS)
 
 LIB_SRCS = \
           build_process.c \
+					page_meta.c \
 					site_context.c \
           token_handlers.c tokenizer.c \
           parser_utils.c inline_parser.c block_parser.c parser.c \

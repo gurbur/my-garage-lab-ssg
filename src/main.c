@@ -11,6 +11,7 @@
 #include "include/site_context.h"
 #include "include/config_loader.h"
 #include "include/build_process.h"
+#include "include/page_meta.h"
 #include "include/file_utils.h"
 #include "include/cache_manager.h"
 #include "include/hash_table.h"
@@ -197,6 +198,7 @@ void generate_main_index_page(struct list_head* all_posts, TemplateContext* glob
 	add_to_context(page_context, "recent_posts_list", recent_posts_html);
 	add_to_context(page_context, "see_more_link", see_more_link);
 	add_to_context(page_context, "title", get_from_context(global_context, "site_title"));
+	set_page_meta(page_context, "", "website", NULL, NULL);
 
 	char* content_html = render_template("templates/layout/main_page_layout.html", page_context);
 	add_to_context(page_context, "content", content_html);
@@ -275,13 +277,15 @@ void generate_all_posts_page(struct list_head* all_posts, TemplateContext* globa
 	snprintf(breadcrumb_html, sizeof(breadcrumb_html), "<a href=\"%s/\">Home</a> &gt; 모든 글", base_url);
 	add_to_context(page_context, "breadcrumb", breadcrumb_html);
 
+	const char* posts_page_slug = get_from_context(global_context, "all_posts_slug");
+	if (!posts_page_slug) posts_page_slug = "posts";
+	set_page_meta(page_context, posts_page_slug, "website", get_from_context(page_context, "title"), NULL);
+
 	char* content_html = render_template("templates/layout/post_list_layout.html", page_context);
 	add_to_context(page_context, "content", content_html);
 	char* final_html = render_template("templates/layout/base.html", page_context);
 
 	const char* output_dir = get_from_context(global_context, "build.output_dir");
-	const char* posts_page_slug = get_from_context(global_context, "all_posts_slug");
-	if (!posts_page_slug) posts_page_slug = "posts";
 
 	char output_path[MAX_PATH_LENGTH];
 	snprintf(output_path, sizeof(output_path), "%s/%s.html", output_dir ? output_dir : "ssg_output", posts_page_slug);

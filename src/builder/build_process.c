@@ -6,6 +6,7 @@
 #include <stdbool.h>
 
 #include "../include/build_process.h"
+#include "../include/page_meta.h"
 #include "../include/list_head.h"
 #include "../include/tokenizer.h"
 #include "../include/parser.h"
@@ -211,6 +212,7 @@ void build_site_recursively(const char* vault_path, NavNode* node, SiteContext* 
 					add_to_context(page_context, "list_title", node->name);
 					add_to_context(page_context, "title", node->name);
 					add_to_context(page_context, "post_list", post_list_html);
+					set_page_meta(page_context, category_slug, "website", node->name, NULL);
 
 					char* content_html = render_template("templates/layout/post_list_layout.html", page_context);
 					add_to_context(page_context, "content", content_html);
@@ -372,6 +374,8 @@ void process_file(const char* vault_path, NavNode* current_node, SiteContext* s_
 		add_to_context(t_context, "title", title_no_ext);
 		free(title_no_ext);
 	}
+
+	set_post_meta(t_context, current_node);
 
 	const char* layout_key = get_from_context(t_context, "layout");
 	const char* default_layout = get_from_context(global_context, "default_layout");
