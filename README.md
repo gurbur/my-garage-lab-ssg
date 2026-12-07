@@ -94,9 +94,13 @@
 ```
 
   * `site_title`: 웹사이트의 제목입니다.
+  * `site_description`: 웹사이트의 한 줄 설명입니다. 페이지에 쓸 요약이 없을 때 `og:description`의 기본값이 되고, RSS 채널 설명으로도 쓰입니다.
+  * `base_url`: 사이트의 공개 주소입니다(예: `https://blog.gurbur.dev`). 각 페이지의 `canonical`·`og:url`과 사이트맵 주소가 이 값으로 만들어집니다.
   * `hard_line_breaks`: `true`로 설정하면 마크다운에서 엔터 한 번만으로도 줄바꿈(`<br>`)이 적용됩니다.
   * `build.output_dir`: 빌드 결과물이 저장될 디렉토리 이름입니다.
   * `build.static_dir`, `build.image_dir`: 빌드 시 그대로 `output_dir`에 복사될 정적 파일(CSS, JS) 및 이미지 디렉토리의 이름입니다.
+
+글의 링크 미리보기 설명(`og:description`)은 글 머리말(front matter)에 `description: ...`이 있으면 그 값을, 없으면 본문 앞부분 요약을, 그것도 없으면 `site_description`을 씁니다.
 
 `.ssgignore`
 
@@ -215,9 +219,13 @@ You can control the site's behavior by modifying the `config.json` file in the p
 ```
 
   * `site_title`: The title of your website.
+  * `site_description`: A one-line description of your website. It is the default `og:description` for pages without a summary of their own, and the RSS channel description.
+  * `base_url`: The public address of your site (e.g. `https://blog.gurbur.dev`). Each page's `canonical` link, `og:url` and sitemap entry are built from it.
   * `hard_line_breaks`: If set to `true`, single newlines in Markdown will be converted to `<br>` tags.
   * `build.output_dir`: The directory where the build output will be stored.
   * `build.static_dir`, `build.image_dir`: Names of directories for static files (CSS, JS) and images that will be copied as-is to the `output_dir` during the build.
+
+A post's link preview text (`og:description`) is the `description: ...` of its front matter if it has one, otherwise the excerpt of its body, otherwise `site_description`.
 
 ### `.ssgignore`
 
