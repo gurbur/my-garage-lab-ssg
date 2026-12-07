@@ -14,6 +14,7 @@
 	"build": {
 		"output_dir": "ssg_output",
 		"static_dir": "static",
+		"image_dir": "images",
 		"ignore_files": [
 			".obsidian",
 			"Excalidraw"
