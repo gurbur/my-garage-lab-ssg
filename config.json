@@ -1,5 +1,6 @@
 {
 	"site_title": "My Garage Lab",
+	"site_description": "밑바닥부터 시작하는 나만의 개발 실험실",
 	"author": "Jihwan Kim",
 	"base_url": "https://blog.gurbur.dev",
 	"hard_line_breaks": "true",
