@@ -25,7 +25,7 @@ int main(int argc, char *argv[]) {
 	}
 	const char* input_filename = argv[1];
 
-	SiteContext* s_context = create_site_context(".");
+	SiteContext* s_context = create_site_context(".", "ssg_output");
 	TemplateContext* t_context = create_template_context();
 
 	FILE* test_file = fopen(input_filename, "r");

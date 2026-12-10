@@ -9,11 +9,12 @@
 #include "../include/site_context.h"
 #include "../include/dynamic_buffer.h"
 #include "../include/ignore_handler.h"
+#include "../include/cache_manager.h"
 
 #define MAX_PATH_LENGTH 1024
 #define EXCERPT_TARGET_LEN 150
 
-static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable* path_lookup, const char* base_path, const char* current_subpath);
+static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable* path_lookup, const char* base_path, const char* current_subpath, const char* output_dir);
 static void build_sidebar_html_recursively(NavNode* node, DynamicBuffer* buffer, const char* base_url, TemplateContext* context);
 
 static NavNode* create_nav_node(const char* name, const char* path, bool is_dir) {
@@ -139,7 +140,26 @@ static char* extract_excerpt_from_file(const char* file_path) {
 	return NULL;
 }
 
-SiteContext* create_site_context(const char* vault_path) {
+// Strips "./" prefixes and trailing slashes so "./ssg_output/" compares equal to "ssg_output".
+static char* normalize_relative_dir(const char* dir) {
+	if (!dir) return NULL;
+	while (strncmp(dir, "./", 2) == 0) dir += 2;
+	char* normalized = strdup(dir);
+	size_t len = strlen(normalized);
+	while (len > 0 && normalized[len - 1] == '/') normalized[--len] = '\0';
+	if (len == 0 || strcmp(normalized, ".") == 0) {
+		free(normalized);
+		return NULL;
+	}
+	return normalized;
+}
+
+static bool is_build_artifact_path(const char* relative_path, const char* output_dir) {
+	if (output_dir && strcmp(relative_path, output_dir) == 0) return true;
+	return strcmp(relative_path, CACHE_DIR) == 0;
+}
+
+SiteContext* create_site_context(const char* vault_path, const char* output_dir) {
 	SiteContext* context = malloc(sizeof(SiteContext));
 	if (!context) return NULL;
 
@@ -147,7 +167,9 @@ SiteContext* create_site_context(const char* vault_path) {
 	context->fast_lookup_by_name = ht_create(512);
 	context->fast_lookup_by_path = ht_create(512);
 
-	scan_recursively(context->root, context->fast_lookup_by_name, context->fast_lookup_by_path, vault_path, "");
+	char* skipped_output_dir = normalize_relative_dir(output_dir);
+	scan_recursively(context->root, context->fast_lookup_by_name, context->fast_lookup_by_path, vault_path, "", skipped_output_dir);
+	free(skipped_output_dir);
 
 	return context;
 }
@@ -192,7 +214,7 @@ static char* extract_slug_from_file(const char* file_path) {
 	return slug;
 }
 
-static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable* path_lookup, const char* base_path, const char* current_subpath) {
+static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable* path_lookup, const char* base_path, const char* current_subpath, const char* output_dir) {
 	char current_full_path[MAX_PATH_LENGTH];
 	snprintf(current_full_path, sizeof(current_full_path), "%s/%s", base_path, current_subpath);
 
@@ -205,6 +227,8 @@ static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable*
 
 		char entry_relative_path[MAX_PATH_LENGTH];
 		snprintf(entry_relative_path, sizeof(entry_relative_path), "%s%s%s", current_subpath, (strlen(current_subpath) > 0 ? "/" : ""), entry->d_name);
+
+		if (is_build_artifact_path(entry_relative_path, output_dir)) continue;
 
 		char entry_full_path[MAX_PATH_LENGTH];
 		int required_len = snprintf(entry_full_path, sizeof(entry_full_path), "%s/%s", current_full_path, entry->d_name);
@@ -239,7 +263,7 @@ static void scan_recursively(NavNode* parent, HashTable* name_lookup, HashTable*
 		ht_set(path_lookup, new_node->full_path, new_node);
 
 		if (is_dir) {
-			scan_recursively(new_node, name_lookup, path_lookup, base_path, entry_relative_path);
+			scan_recursively(new_node, name_lookup, path_lookup, base_path, entry_relative_path, output_dir);
 		}
 	}
 	closedir(dir);

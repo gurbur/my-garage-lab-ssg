@@ -31,18 +31,19 @@ int main(int argc, char *argv[]) {
 		vault_path = argv[1];
 	}
 
-	const char* output_dir = "ssg_output";
-
 	LIST_HEAD(all_posts);
+
+	printf("[STEP 1] Loading global context from config.json...\n");
+	TemplateContext* global_context = create_template_context();
+	load_config("config.json", global_context);
+
+	const char* output_dir = get_from_context(global_context, "build.output_dir");
+	if (!output_dir || strlen(output_dir) == 0) output_dir = "ssg_output";
 
 	printf("----- STARTING SSG BUILD -----\n");
 	printf("Vault Path: %s\n", vault_path);
 	printf("Output Dir: %s\n", output_dir);
 	printf("------------------------------\n\n");
-
-	printf("[STEP 1] Loading global context from config.json...\n");
-	TemplateContext* global_context = create_template_context();
-	load_config("config.json", global_context);
 
 	const char* loaded_title = get_from_context(global_context, "site_title");
 	const char* loaded_static_dir = get_from_context(global_context, "build.static_dir");
@@ -61,7 +62,7 @@ int main(int argc, char *argv[]) {
 	printf("Previous build cache loaded.\n");
 
 	printf("[STEP 4] Scanning vault and creating site context...\n");
-	SiteContext* site_context = create_site_context(vault_path);
+	SiteContext* site_context = create_site_context(vault_path, output_dir);
 
 	printf("[STEP 5] Loading .ssgignore and preparing output directory...\n");
 	load_ssgignore(vault_path);

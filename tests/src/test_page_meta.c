@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
 	}
 	const char* input_filename = argv[1];
 
-	SiteContext* s_context = create_site_context(".");
+	SiteContext* s_context = create_site_context(".", "ssg_output");
 	NavNode* node = ht_get(s_context->fast_lookup_by_path, input_filename);
 	FILE* md_file = fopen(input_filename, "r");
 	if (!node || !md_file) {

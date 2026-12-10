@@ -65,7 +65,7 @@ int main(int argc, char *argv[]) {
 	}
 	const char* input_filename = argv[1];
 
-	SiteContext* s_context = create_site_context(".");
+	SiteContext* s_context = create_site_context(".", "ssg_output");
 	
 	// create test file
 	FILE* test_file = fopen(argv[1], "r");
