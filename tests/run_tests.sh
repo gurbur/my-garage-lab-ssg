@@ -55,6 +55,20 @@ run_test_suite "HTML Generator"  "$HTML_GENERATOR_TEST"  "html.expected"       "
 run_test_suite "Template Engine" "$TEMPLATE_ENGINE_TEST" "final.html" "final.actual"
 run_test_suite "Page Meta"       "$PAGE_META_TEST"       "meta.expected"       "meta.actual"
 
+echo "========================================="
+printf "  Running %-26s Tests  \n" "Site Build"
+echo "========================================="
+total_tests=$((total_tests + 1))
+printf "Testing %-30s ... " "stale_output_vault"
+if build_output=$(./tests/test_stale_output.sh 2>&1); then
+    printf "${GREEN}PASS${NC}\n"
+    passed_tests=$((passed_tests + 1))
+else
+    printf "${RED}FAIL${NC}\n"
+    echo "$build_output"
+fi
+echo ""
+
 
 echo "========================================="
 echo "               Test Summary"

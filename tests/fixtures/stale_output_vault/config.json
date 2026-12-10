@@ -1,0 +1,17 @@
+{
+	"site_title": "Fixture",
+	"site_description": "Fixture site",
+	"base_url": "https://example.com",
+	"templates": {
+		"default_layout": "post_page_layout",
+		"template_dir": "templates"
+	},
+	"build": {
+		"output_dir": "ssg_output",
+		"static_dir": "static",
+		"image_dir": "images"
+	},
+	"category_slugs": {
+		"notes": "notes"
+	}
+}

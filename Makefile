@@ -45,7 +45,7 @@ all: $(SSG_TARGET)
 
 ssg: $(SSG_TARGET)
 
-test: $(TEST_TARGETS)
+test: $(SSG_TARGET) $(TEST_TARGETS)
 	@echo "==> Running all tests via script..."
 	@./tests/run_tests.sh
 
