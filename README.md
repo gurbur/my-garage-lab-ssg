@@ -99,6 +99,7 @@
   * `hard_line_breaks`: `true`로 설정하면 마크다운에서 엔터 한 번만으로도 줄바꿈(`<br>`)이 적용됩니다.
   * `build.output_dir`: 빌드 결과물이 저장될 디렉토리 이름입니다.
   * `build.static_dir`, `build.image_dir`: 빌드 시 그대로 `output_dir`에 복사될 정적 파일(CSS, JS) 및 이미지 디렉토리의 이름입니다.
+  * `build.favicon`: 사이트 아이콘(.ico) 파일 경로입니다. 빌드 때 `output_dir/favicon.ico`로 복사됩니다. 저장소에는 `templates/favicon/`에 아이콘과 다시 만들 때 쓸 512px 원본이 있습니다.
 
 글의 링크 미리보기 설명(`og:description`)은 글 머리말(front matter)에 `description: ...`이 있으면 그 값을, 없으면 본문 앞부분 요약을, 그것도 없으면 `site_description`을 씁니다.
 
@@ -224,6 +225,7 @@ You can control the site's behavior by modifying the `config.json` file in the p
   * `hard_line_breaks`: If set to `true`, single newlines in Markdown will be converted to `<br>` tags.
   * `build.output_dir`: The directory where the build output will be stored.
   * `build.static_dir`, `build.image_dir`: Names of directories for static files (CSS, JS) and images that will be copied as-is to the `output_dir` during the build.
+  * `build.favicon`: Path of the site icon (.ico). It is copied to `output_dir/favicon.ico` during the build. The repository keeps the icon and its 512px source in `templates/favicon/`.
 
 A post's link preview text (`og:description`) is the `description: ...` of its front matter if it has one, otherwise the excerpt of its body, otherwise `site_description`.
 

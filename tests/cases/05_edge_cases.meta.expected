@@ -1,5 +1,6 @@
 [home]
 		<meta name="description" content="테스트 블로그의 기본 설명" />
+		<link rel="icon" href="/favicon.ico" sizes="any">
 		<link rel="canonical" href="https://example.com/">
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="https://example.com/">
@@ -7,6 +8,7 @@
 		<meta property="og:description" content="테스트 블로그의 기본 설명">
 [post]
 		<meta name="description" content="리스트 항목 안에 코드 블럭이 포함된 경우: 첫 번째 항목 두 번째 항목 c // 리스트 항목 안의 코드 블록 for (int i = 0; i &lt; 5; i++) {" />
+		<link rel="icon" href="/favicon.ico" sizes="any">
 		<link rel="canonical" href="https://example.com/05_edge_cases">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content="https://example.com/05_edge_cases">

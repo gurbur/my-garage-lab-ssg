@@ -85,7 +85,7 @@ int main(int argc, char *argv[]) {
 		printf("[INFO] 'build.static_dir' not found in config.json, skipping.\n");
 	}
 
-	printf("[STEP 9] Copying image files...\n");
+	printf("[STEP 9] Copying image files and favicon...\n");
 	const char* image_dir = get_from_context(global_context, "build.image_dir");
 	if (image_dir && strlen(image_dir) > 0) {
 		char dest_image_path[MAX_PATH_LENGTH];
@@ -93,6 +93,15 @@ int main(int argc, char *argv[]) {
 		copy_static_files(image_dir, dest_image_path);
 	} else {
 		printf("[INFO] 'build.image_dir' not found in config.json, skipping.\n");
+	}
+
+	const char* favicon_path = get_from_context(global_context, "build.favicon");
+	if (favicon_path && strlen(favicon_path) > 0) {
+		char dest_favicon_path[MAX_PATH_LENGTH];
+		snprintf(dest_favicon_path, sizeof(dest_favicon_path), "%s/favicon.ico", output_dir);
+		if (copy_file(favicon_path, dest_favicon_path) == 0) {
+			printf("  - Copied favicon: %s -> %s\n", favicon_path, dest_favicon_path);
+		}
 	}
 
 	printf("[STEP 10] Pruning stale files...\n");
