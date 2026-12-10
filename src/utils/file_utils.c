@@ -72,6 +72,27 @@ void create_parent_directories(const char* file_path) {
 	}
 }
 
+int copy_file(const char* src_path, const char* dest_path) {
+	FILE* src_file = fopen(src_path, "rb");
+	FILE* dest_file = fopen(dest_path, "wb");
+	if (!src_file || !dest_file) {
+		if (!src_file) fprintf(stderr, "[ERROR] Failed to open source file: %s\n", src_path);
+		if (!dest_file) fprintf(stderr, "[ERROR] Failed to open destination file: %s\n", dest_path);
+		if (src_file) fclose(src_file);
+		if (dest_file) fclose(dest_file);
+		return -1;
+	}
+
+	char buffer[4096];
+	size_t n;
+	while ((n = fread(buffer, 1, sizeof(buffer), src_file)) > 0) {
+		fwrite(buffer, 1, n, dest_file);
+	}
+	fclose(src_file);
+	fclose(dest_file);
+	return 0;
+}
+
 void copy_static_files(const char* src_dir, const char* dest_dir) {
 	printf("Copying static files from %s to %s...\n", src_dir, dest_dir);
 	mkdir_p(dest_dir);
@@ -98,20 +119,7 @@ void copy_static_files(const char* src_dir, const char* dest_dir) {
 			copy_static_files(src_path, dest_path);
 		} else {
 			printf("[DEBUG] Copying file: %s\n", src_path);
-			FILE* src_file = fopen(src_path, "rb");
-			FILE* dest_file = fopen(dest_path, "wb");
-			if (src_file && dest_file) {
-				char buffer[4096];
-				size_t n;
-				while ((n = fread(buffer, 1, sizeof(buffer), src_file)) > 0) {
-					fwrite(buffer, 1, n, dest_file);
-				}
-				fclose(src_file);
-				fclose(dest_file);
-			} else {
-				if (!src_file) fprintf(stderr, "[ERROR] Failed to open source file: %s\n", src_path);
-				if (!dest_file) fprintf(stderr, "[ERROR] Failed to open destination file: %s\n", dest_path);
-			}
+			copy_file(src_path, dest_path);
 		}
 	}
 	closedir(dir);
