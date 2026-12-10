@@ -1,10 +1,12 @@
 [home]
+		<meta name="description" content="테스트 블로그의 기본 설명" />
 		<link rel="canonical" href="https://example.com/">
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="https://example.com/">
 		<meta property="og:title" content="테스트 블로그">
 		<meta property="og:description" content="테스트 블로그의 기본 설명">
 [post]
+		<meta name="description" content="머리말 설명: &quot;따옴표&quot;와 &lt;꺾쇠&gt;가 있어도 태그가 깨지지 않는다" />
 		<link rel="canonical" href="https://example.com/6-page-meta">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content="https://example.com/6-page-meta">

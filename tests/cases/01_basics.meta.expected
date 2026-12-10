@@ -1,10 +1,12 @@
 [home]
+		<meta name="description" content="테스트 블로그의 기본 설명" />
 		<link rel="canonical" href="https://example.com/">
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="https://example.com/">
 		<meta property="og:title" content="테스트 블로그">
 		<meta property="og:description" content="테스트 블로그의 기본 설명">
 [post]
+		<meta name="description" content="This is first paragraph. 마크다운의 문단은 한 개 이상의 연속된 텍스트 줄로 구성됩니다. 이렇게 빈 줄을 사이에 두면, 새로운 문단이 시작됩니다." />
 		<link rel="canonical" href="https://example.com/01_basics">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content="https://example.com/01_basics">

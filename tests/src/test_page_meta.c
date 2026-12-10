@@ -15,7 +15,7 @@ static TemplateContext* create_site_config_context(void) {
 	return context;
 }
 
-// Renders the base layout and prints only its canonical / Open Graph lines.
+// Renders the base layout and prints only its canonical / description / Open Graph lines.
 static void print_meta_lines(const char* label, TemplateContext* context) {
 	char* page_html = render_template("templates/layout/base.html", context);
 	if (!page_html) {
@@ -25,7 +25,7 @@ static void print_meta_lines(const char* label, TemplateContext* context) {
 
 	printf("[%s]\n", label);
 	for (char* line = strtok(page_html, "\n"); line; line = strtok(NULL, "\n")) {
-		if (strstr(line, "rel=\"canonical\"") || strstr(line, "property=\"og:")) {
+		if (strstr(line, "rel=\"canonical\"") || strstr(line, "name=\"description\"") || strstr(line, "property=\"og:")) {
 			printf("%s\n", line);
 		}
 	}

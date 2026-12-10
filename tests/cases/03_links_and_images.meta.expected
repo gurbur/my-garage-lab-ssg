@@ -1,10 +1,12 @@
 [home]
+		<meta name="description" content="테스트 블로그의 기본 설명" />
 		<link rel="canonical" href="https://example.com/">
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="https://example.com/">
 		<meta property="og:title" content="테스트 블로그">
 		<meta property="og:description" content="테스트 블로그의 기본 설명">
 [post]
+		<meta name="description" content="이 문단에는 여러 종류의 링크가 있습니다. 표준 마크다운 링크는 이렇게 생겼습니다: Google(https://google.com). Obsidian 내부 글 링크는 이렇게 생겼습니다: (1) 첫 글." />
 		<link rel="canonical" href="https://example.com/03_links_and_images">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content="https://example.com/03_links_and_images">
